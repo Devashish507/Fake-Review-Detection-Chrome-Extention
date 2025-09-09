@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 300px;
+      min-height: 200px;
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .header h1 {
+      font-size: 18px;
+      margin: 0 0 5px 0;
+      font-weight: 600;
+    }
+    
+    .header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 12px;
+    }
+    
+    .toggle-section {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .toggle-label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    
+    .toggle-switch.active {
+      background: #22c55e;
+    }
+    
+    .toggle-slider {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+    
+    .toggle-switch.active .toggle-slider {
+      transform: translateX(26px);
+    }
+    
+    .stats {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 15px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .stats h3 {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+      font-size: 12px;
+    }
+    
+    .stat-value {
+      font-weight: 600;
+    }
+    
+    .authentic {
+      color: #22c55e;
+    }
+    
+    .fake {
+      color: #ef4444;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 10px;
+      opacity: 0.7;
+    }
+    
+    .legend {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: center;
+      font-size: 11px;
+    }
+    
+    .legend-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🕵️ Fake Review Detector</h1>
+    <p>Analyze reviews for authenticity</p>
+  </div>
+
+  <div class="toggle-section">
+    <div class="toggle-container">
+      <span class="toggle-label">Detection</span>
+      <div class="toggle-switch" id="toggleSwitch">
+        <div class="toggle-slider"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <h3>Current Page Stats</h3>
+    <div class="stat-item">
+      <span>Reviews Found:</span>
+      <span class="stat-value" id="totalReviews">0</span>
+    </div>
+    <div class="stat-item">
+      <span>Authentic:</span>
+      <span class="stat-value authentic" id="authenticCount">0</span>
+    </div>
+    <div class="stat-item">
+      <span>Suspicious:</span>
+      <span class="stat-value fake" id="fakeCount">0</span>
+    </div>
+    
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-color" style="background: rgba(34, 197, 94, 0.7); border: 1px solid #22c55e;"></div>
+        Authentic
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: rgba(239, 68, 68, 0.7); border: 1px solid #ef4444;"></div>
+        Suspicious
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Toggle detection on/off • Stats update automatically</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
